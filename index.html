@@ -1,19 +1,445 @@
-birthday-30-invitation/
-│
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
-│
-├── assets/
-│   ├── flowers.svg
-│   ├── cake.svg
-│   ├── confetti.js
-│   └── style.css
-│
-├── js/
-│   └── main.js
-│
-├── index.html
-├── README.md
-└── LICENSE
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>30 Birthday Invitation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+background:
+linear-gradient(135deg,#faf8f5,#f5eee7);
+
+font-family:Poppins,sans-serif;
+
+overflow-x:hidden;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+min-height:100vh;
+
+position:relative;
+
+}
+
+/* Background Flowers */
+
+.flower{
+position:absolute;
+font-size:35px;
+animation:float 8s infinite ease-in-out;
+opacity:.25;
+user-select:none;
+}
+
+.flower:nth-child(1){top:40px;left:40px;}
+.flower:nth-child(2){top:120px;right:80px;}
+.flower:nth-child(3){bottom:70px;left:100px;}
+.flower:nth-child(4){bottom:90px;right:60px;}
+.flower:nth-child(5){top:45%;left:3%;font-size:25px;}
+.flower:nth-child(6){top:20%;right:5%;font-size:28px;}
+
+@keyframes float{
+
+0%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0);}
+
+}
+
+.card{
+
+width:90%;
+max-width:760px;
+
+padding:60px;
+
+background:rgba(255,255,255,.65);
+
+backdrop-filter:blur(18px);
+
+border-radius:35px;
+
+box-shadow:
+0 20px 70px rgba(0,0,0,.12);
+
+text-align:center;
+
+animation:fade 1.5s;
+
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.number{
+
+font-family:"Cormorant Garamond",serif;
+
+font-size:120px;
+
+font-weight:700;
+
+color:#c49b55;
+
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+font-size:19px;
+
+line-height:1.8;
+
+margin-bottom:35px;
+
+color:#444;
+
+}
+
+h2{
+
+font-family:"Cormorant Garamond",serif;
+
+font-size:40px;
+
+color:#2f2f2f;
+
+margin-bottom:20px;
+
+}
+
+.info{
+
+font-size:20px;
+
+line-height:2;
+
+margin-bottom:35px;
+
+}
+
+.list{
+
+margin:25px 0;
+
+line-height:2;
+
+font-size:18px;
+
+}
+
+.note{
+
+font-size:18px;
+
+margin-top:30px;
+
+line-height:1.9;
+
+color:#555;
+
+}
+
+.cake{
+
+font-size:70px;
+
+margin:25px 0;
+
+animation:bounce 2.8s infinite;
+
+}
+
+@keyframes bounce{
+
+50%{
+transform:translateY(-10px);
+}
+
+}
+
+.buttons{
+
+display:flex;
+
+justify-content:center;
+
+gap:25px;
+
+margin-top:45px;
+
+flex-wrap:wrap;
+
+}
+
+button{
+
+border:none;
+
+padding:18px 45px;
+
+font-size:18px;
+
+border-radius:60px;
+
+cursor:pointer;
+
+transition:.3s;
+
+font-weight:600;
+
+}
+
+.yes{
+
+background:#c9a35d;
+
+color:white;
+
+}
+
+.no{
+
+background:#ececec;
+
+}
+
+button:hover{
+
+transform:translateY(-5px) scale(1.05);
+
+}
+
+.footer{
+
+margin-top:45px;
+
+font-style:italic;
+
+font-size:19px;
+
+color:#666;
+
+}
+
+canvas{
+
+position:fixed;
+left:0;
+top:0;
+pointer-events:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="flower">🌸</div>
+<div class="flower">🌼</div>
+<div class="flower">🌸</div>
+<div class="flower">🌷</div>
+<div class="flower">🌿</div>
+<div class="flower">🌼</div>
+
+<canvas id="canvas"></canvas>
+
+<div class="card">
+
+<div class="number">30</div>
+
+<h2>✨ Birthday Celebration ✨</h2>
+
+<div class="cake">🎂</div>
+
+<div class="subtitle">
+
+ბავშვური თავი უკან მოვიტოვე —
+ახლა დროა, 30-ს ელეგანტურად,
+ხმაურიანად და დაუვიწყრად შევხვდე.
+
+</div>
+
+<div class="info">
+
+📍 <b>საგურამო — კოტორაანთკარი</b><br>
+
+🗓 <b>შაბათი • 4 ივლისი</b><br>
+
+🕕 <b>18:00</b>
+
+</div>
+
+<div class="list">
+
+🥂 ბევრი სასმელი<br>
+
+🍽️ გემრიელი საჭმელი<br>
+
+🎂 დაბადების დღის ტორტი<br>
+
+🌸 ყვავილები<br>
+
+🎶 მუსიკა • ცეკვა • სიმღერა<br>
+
+✨ დაუვიწყარი საღამო
+
+</div>
+
+<div class="note">
+
+წამოიღე თბილი მოსაცმელი —
+საღამო გრილი იქნება,
+მაგრამ განწყობა აუცილებლად ცხელი. 🤍
+
+<br><br>
+
+ერთი სურვილი მაქვს...
+
+ეს დღე ყველასთვის ისეთ მოგონებად იქცეს,
+რომლის გახსენებაც ყოველთვის გაგვიღიმებს.
+
+</div>
+
+<div class="buttons">
+
+<button class="yes" onclick="answer('❤️ გელოდები!')">
+
+✔️ კი
+
+</button>
+
+<button class="no" onclick="answer('🤍 შემდეგ შეხვედრამდე!')">
+
+✖️ არა
+
+</button>
+
+</div>
+
+<div class="footer">
+
+მოდიხარ? 🤍
+
+</div>
+
+</div>
+
+<script>
+
+function answer(msg){
+
+alert(msg);
+
+confetti();
+
+}
+
+const canvas=document.getElementById("canvas");
+
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+window.onresize=()=>{
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+}
+
+let pieces=[];
+
+function confetti(){
+
+pieces=[];
+
+for(let i=0;i<180;i++){
+
+pieces.push({
+
+x:Math.random()*canvas.width,
+
+y:-20,
+
+r:Math.random()*8+4,
+
+dx:(Math.random()-0.5)*6,
+
+dy:Math.random()*5+3,
+
+});
+
+}
+
+animate();
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>{
+
+ctx.beginPath();
+
+ctx.fillStyle=`hsl(${Math.random()*360},80%,70%)`;
+
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+ctx.fill();
+
+p.x+=p.dx;
+p.y+=p.dy;
+
+});
+
+pieces=pieces.filter(p=>p.y<canvas.height+20);
+
+if(pieces.length){
+
+requestAnimationFrame(animate);
+
+}
+
+}
+
+setTimeout(confetti,600);
+
+</script>
+
+</body>
+</html>
